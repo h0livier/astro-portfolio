@@ -6,7 +6,13 @@ import vue from '@astrojs/vue';
 // https://astro.build/config
 export default defineConfig({
   integrations: [vue()],
-   vite: {
+  vite: {
     plugins: [tailwindcss()],
   },
+  build: {
+    assetsPrefix: './',
+  },
+  site: "www.olivierhayot.be",
+  trailingSlash: "never",
+  base: "h0livier",
 });
