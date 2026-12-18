@@ -1,0 +1,18 @@
+---
+import Fade from "@/components/animations/fade.astro";
+
+interface Props {
+    title: string;
+    id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+<Fade>
+    <div id={id} class="card bg-base-100 shadow mt-8 scroll-mt-20">
+        <div class="card-body gap-2">
+            <h2 class="card-title text-lg">{title}</h2>
+            <slot/>
+        </div>
+    </div>
+</Fade>
