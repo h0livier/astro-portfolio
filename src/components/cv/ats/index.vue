@@ -26,8 +26,8 @@ const t = useTranslations(props.lang)
 <template>
   <div class="hidden print:block bg-white px-4 py-3 text-[12px] leading-snug text-black">
     <header>
-      <h1 class="text-2xl font-bold">{{ fullName }}</h1>
-      <h2 class="mt-0.5 text-base font-semibold">{{ t('cvHeader.title') }}</h2>
+      <p class="text-2xl font-bold">{{ fullName }}</p>
+      <p class="mt-0.5 text-base font-semibold">{{ t('cvHeader.title') }}</p>
       <p class="mt-1 break-words">
         <span v-for="(contact, index) in contacts" :key="`${contact.name}-${contact.value}`">
           <span v-if="index > 0"> | </span>
