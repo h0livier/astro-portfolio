@@ -14,5 +14,5 @@ export default defineConfig({
   },
   site: "https://www.olivierhayot.be",
   trailingSlash: "ignore",
-  base: "/h0livier",
+  base: "",
 });
