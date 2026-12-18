@@ -1,0 +1,33 @@
+import { ui, defaultLang } from "./ui";
+const showDefaultLang = false;
+
+export function getLangFromUrl(url: URL) {
+  const [, lang] = url.pathname.split("/");
+  if (lang in ui) return lang as keyof typeof ui;
+  return defaultLang;
+}
+
+export function useTranslations(lang: keyof typeof ui) {
+  const getTranslation = (dictionary: unknown, key: string): string | undefined => {
+    let value: unknown = dictionary;
+
+    for (const segment of key.split(".")) {
+      if (typeof value !== "object" || value === null) return undefined;
+      value = (value as Record<string, unknown>)[segment];
+    }
+
+    return typeof value === "string" ? value : undefined;
+  };
+
+  return function t(key: string) {
+    return getTranslation(ui[lang], key)
+      ?? getTranslation(ui[defaultLang], key)
+      ?? key;
+  };
+}
+
+export function useTranslatedPath(lang: keyof typeof ui) {
+  return function translatePath(path: string, l: string = lang) {
+    return !showDefaultLang && l === defaultLang ? path : `/${l}${path}`;
+  };
+}
