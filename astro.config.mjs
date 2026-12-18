@@ -12,7 +12,7 @@ export default defineConfig({
   build: {
     assetsPrefix: './',
   },
-  site: "www.olivierhayot.be",
-  trailingSlash: "never",
-  base: "h0livier",
+  site: "https://www.olivierhayot.be",
+  trailingSlash: "ignore",
+  base: "/h0livier",
 });
