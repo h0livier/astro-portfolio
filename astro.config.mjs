@@ -10,6 +10,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: "https://h0livier.github.io",
-  base: "/h0livier",
+  base: "/astro-portfolio",
   trailingSlash: "ignore",
 });
