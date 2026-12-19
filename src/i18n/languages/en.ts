@@ -211,5 +211,10 @@ export default {
     "description": "Full-stack .NET developer with nearly four years’ experience in web application development. Specialising in .NET Core (back-end), Vue.js and Blazor (front-end), I am involved in the entire development lifecycle as well as DevOps and infrastructure. I am curious and solution-oriented, and I enjoy tackling technical challenges and optimising processes."
   },
   "technologiesTitle": "Technologies",
-  "madeBy": "Made by Olivier Hayot - "
+  "madeBy": "Made by Olivier Hayot - ",
+  "error": {
+    "pageNotFound": "Page not found",
+    "pageNotFoundDescription": "Oops! The page you are looking for does not exist or has been moved.",
+    "backToHome": "Back to Home"
+  }
 }

@@ -1,0 +1,35 @@
+---
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import SeoData from "@components/seo/seo-data.astro";
+import ThemeLoader from "@/components/animations/theme-loader.astro";
+import "@assets/app.css";
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<html lang={lang}>
+	<head>
+        
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<SeoData />
+		<ThemeLoader/>
+	</head>
+	<body>
+        <div class="hero min-h-screen bg-base-200">
+            <div class="hero-content text-center">
+                <div class="max-w-md">
+                    <h1 class="text-9xl font-bold text-primary">404</h1>
+                    <h2 class="mt-4 text-3xl font-semibold">{t('error.pageNotFound')}</h2>
+                    <p class="py-6 text-base-content/70">
+                        {t('error.pageNotFoundDescription')}
+                    </p>
+                    <a href="/" class="btn btn-primary">{t('error.backToHome')}</a>
+                </div>
+            </div>
+        </div>
+	</body>
+</html>

@@ -211,5 +211,10 @@ export default {
     "description": "Analyste développeur .NET Full Stack avec plus de 4 ans d’expérience dans le développement d’applications web. Spécialisé en .NET Core (back-end), Vue.js et Blazor (front-end), j’interviens sur l’ensemble du cycle de développement ainsi que sur les aspects DevOps et infrastructure. Curieux et orienté solutions, j’apprécie relever des défis techniques et optimiser les processus."
   },
   "technologiesTitle": "Technologies",
-  "madeBy": "Réalisé par Olivier Hayot - "
+  "madeBy": "Réalisé par Olivier Hayot - ",
+  "error": {
+    "pageNotFound": "Page non trouvée",
+    "pageNotFoundDescription": "Oups ! La page que vous recherchez n'existe pas ou a été déplacée.",
+    "backToHome": "Retour à l'accueil"
+  }
 }
