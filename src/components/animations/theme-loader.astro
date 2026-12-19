@@ -1,0 +1,18 @@
+---
+import { Theme } from "@/types";
+
+const light = Theme.Light;
+const dark = Theme.Default;
+---
+
+<script is:inline define:vars={{ light, dark }}>
+	(function () {
+		try {
+			var saved = localStorage.getItem("theme");
+			var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? dark : light;
+			document.documentElement.setAttribute("data-theme", saved || system);
+		} catch (e) {
+			document.documentElement.setAttribute("data-theme", dark);
+		}
+	})();
+</script>
