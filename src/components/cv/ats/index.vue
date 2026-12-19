@@ -49,7 +49,7 @@ const t = useTranslations(props.lang)
     <cvAtsSection :title="t('workExperience')">
       <article v-for="experience in experiences" :key="`${experience.name}-${experience.date}-${experience.title}`" class="mt-2.5 first:mt-0 break-inside-avoid">
         <div class="flex items-baseline justify-between gap-3">
-          <h4 class="font-bold">{{ experience.title }}</h4>
+          <p class="font-bold">{{ experience.title }}</p>
           <p class="text-right italic">{{ experience.date }}</p>
         </div>
         <p class="font-semibold">{{ experience.name }}</p>
@@ -91,7 +91,7 @@ const t = useTranslations(props.lang)
     <cvAtsSection v-if="props.showCertifications !== false" :title="t('certificationsTitle')">
       <article v-for="certification in certifications" :key="`${certification.name}-${certification.date}`" class="mt-1.5 first:mt-0 break-inside-avoid">
         <div class="flex items-baseline justify-between gap-3">
-          <h4 class="font-bold">{{ certification.name }}</h4>
+          <p class="font-bold">{{ certification.name }}</p>
           <p class="text-right italic">
             {{ certification.date }} -
             <span v-if="certification.validUntil">
@@ -107,7 +107,7 @@ const t = useTranslations(props.lang)
     <cvAtsSection :title="t('education')">
       <article v-for="education in educations" :key="`${education.name}-${education.date}`" class="mt-1.5 first:mt-0 break-inside-avoid">
         <div class="flex items-baseline justify-between gap-3">
-          <h4 class="font-bold">{{ education.name }}</h4>
+          <p class="font-bold">{{ education.name }}</p>
           <p class="text-right italic">{{ education.date }}</p>
         </div>
         <p>{{ education.description }}</p>

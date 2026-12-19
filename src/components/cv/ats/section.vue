@@ -6,9 +6,9 @@ defineProps<{
 
 <template>
   <section class="mt-2.5 first:mt-0">
-    <h3 class="border-b border-black pb-0.5 text-xs font-bold uppercase tracking-wide">
+    <p class="border-b border-black pb-0.5 font-bold uppercase tracking-wide text-md">
       {{ title }}
-    </h3>
+    </p>
     <div class="mt-1">
       <slot />
     </div>
