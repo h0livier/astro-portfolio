@@ -20,7 +20,7 @@ const t = useTranslations(props.lang)
             class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 cursor-pointer hover:opacity-80 transition-opacity"
         >
             <div class="flex flex-col md:flex-row  md:justify-start items-start md:items-center gap-3">
-                <img v-if="cert.logo" :src="cert.logo" :alt="cert.name" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 object-contain" />
+                <img v-if="cert.logo" :src="cert.logo" :alt="cert.name" :title="cert.name" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 object-contain" />
                 <div class="flex-1">
                     <p class="text-sm font-semibold">{{ cert.name }} - <span class="text-base-content/60">{{ cert.issuer }}</span></p>
                     <p class="text-sm text-base-content/60">{{ cert.date }} - {{ t('validUntil') }} {{ cert.validUntil }}</p>

@@ -32,8 +32,9 @@ const print = () => {
             <!-- Avatar overlapping the banner -->
             <div class="-mt-26 mb-3 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                 <img
+                    title="Olivier Hayot"
                     :src="picture.src"
-                    alt="Développeur web full stack Olivier Hayot spécialisé Next.js .NET"
+                    alt="Olivier Hayot"
                     class="w-50 h-50 rounded-full border-4 border-base-100 object-cover shadow-lg"
                 />
             </div>
