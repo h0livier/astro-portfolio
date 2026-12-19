@@ -1,8 +1,5 @@
 ---
-import {
-  getLangFromUrl,
-  useTranslations,
-} from "@i18n/utils";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
 import LinkedinView from "@components/layouts/linkedin.astro";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -52,6 +49,6 @@ const t = useTranslations(lang);
 		<meta property="og:url" content="https://olivier.hayot.cloud" />
 	</head>
 	<body>
-		<LinkedinView></LinkedinView>
+		<LinkedinView />
 	</body>
 </html>
