@@ -9,10 +9,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  build: {
-    assetsPrefix: './',
-  },
   site: "https://www.olivierhayot.be",
   trailingSlash: "ignore",
-  base: "",
 });
