@@ -1,36 +1,96 @@
 ---
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+}
+
+const siteUrl = "https://www.olivierhayot.be";
+const { pathname } = Astro.url;
+
+const isEn = pathname === "/en" || pathname.startsWith("/en/");
+const lang = isEn ? "en" : "fr";
+
+// Chemin "neutre" (sans préfixe de langue) pour construire les alternates
+const basePath = isEn ? pathname.replace(/^\/en/, "") || "/" : pathname;
+const frUrl = new URL(basePath, siteUrl).href;
+const enUrl = new URL("/en" + (basePath === "/" ? "" : basePath), siteUrl).href;
+const canonical = isEn ? enUrl : frUrl;
+
+const defaults = {
+    fr: {
+        title: "Olivier Hayot – Développeur .NET & informaticien à Soignies",
+        description:
+            "Olivier Hayot, développeur full stack .NET et informaticien à Soignies (Hainaut). ASP.NET Core, Vue.js, Blazor, Azure : découvrez mes projets.",
+        jobTitle: "Développeur full stack .NET",
+    },
+    en: {
+        title: "Olivier Hayot – Full Stack .NET Developer in Soignies, Belgium",
+        description:
+            "Portfolio of Olivier Hayot, a full stack .NET developer specializing in ASP.NET Core, Vue.js and Blazor. Based in Soignies, Belgium.",
+        jobTitle: "Full Stack .NET Developer",
+    },
+}[lang];
+
+const {
+    title = defaults.title,
+    description = defaults.description,
+    image = "/assets/picture.jpg",
+} = Astro.props;
+
+const imageUrl = new URL(image, siteUrl).href;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Olivier Hayot",
+    url: frUrl,
+    image: imageUrl,
+    jobTitle: defaults.jobTitle,
+    description,
+    inLanguage: lang,
+    knowsAbout: [".NET", "C#", "ASP.NET Core", "Blazor", "Vue.js", "TypeScript", "Azure", "DevOps", "Terraform"],
+    knowsLanguage: ["fr", "en"],
+    address: {
+        "@type": "PostalAddress",
+        addressLocality: "Soignies",
+        addressRegion: "Hainaut",
+        postalCode: "7060",
+        addressCountry: "BE",
+    },
+    areaServed: ["Soignies", "Hainaut", "Belgique"],
+    // sameAs: ["https://www.linkedin.com/in/...", "https://github.com/..."],
+};
 ---
-<meta
-    name="description"
-    content="Portfolio of Olivier Hayot, a full stack .NET developer specializing in ASP.NET Core, Vue.js, and Blazor. Based in Soignies, Belgium."
-/>
-<meta
-    name="keywords"
-    content=".NET, C#, Vue.js, Blazor, ASP.NET Core, Full Stack Developer, TypeScript, Azure, DevOps, Terraform, Soignies"
-/>
-<link rel="canonical" href="https://www.olivierhayot.be" />
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-/>
-<meta name="application-name" content="Olivier Hayot Portfolio" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<link rel="alternate" hreflang="fr-BE" href={frUrl} />
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="x-default" href={frUrl} />
+
 <meta name="author" content="Olivier Hayot" />
-<meta name="creator" content="Olivier Hayot" />
-<meta name="publisher" content="Olivier Hayot" />
-<meta name="robots" content="index, follow, max-snippet:-1" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta
-    property="og:title"
-    content="Olivier Hayot - Full Stack .NET Developer"
-/>
-<meta
-    property="og:description"
-    content="Portfolio of Olivier Hayot, a full stack .NET developer specializing in ASP.NET Core, Vue.js, and Blazor. Based in Soignies, Belgium."
-/>
-<meta
-    property="og:image"
-    content="http://www.olivierhayot.be/assets/assets/picture.jpg"
-/>
+<meta name="geo.region" content="BE-WHT" />
+<meta name="geo.placename" content="Soignies" />
+
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Olivier Hayot" />
-<meta property="og:url" content="https://olivier.hayot.cloud" />
+<meta property="og:locale" content={isEn ? "en_US" : "fr_BE"} />
+<meta property="og:locale:alternate" content={isEn ? "fr_BE" : "en_US"} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
