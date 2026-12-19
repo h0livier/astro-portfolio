@@ -23,9 +23,9 @@ const t = useTranslations(lang);
 const {educations, certifications, skills, transverseSkills, languages, experiences} = useProfileData(lang);
 const years = new Date().getFullYear() - new Date(2022, 9, 22).getFullYear();
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const otherLang = lang == 'fr' ? 'EN' : 'FR';
-const linkLang = lang == 'fr' ? `${import.meta.env.BASE_URL}/en` : `${import.meta.env.BASE_URL}`;
-
+const linkLang = lang == 'fr' ? `${base}/en` : `${base}/`;
 ---
 
 <header data-theme="default" class="navbar bg-[#0e0f10] sticky top-0 z-30 border-b border-base-300 print:hidden">
