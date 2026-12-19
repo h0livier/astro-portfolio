@@ -9,7 +9,13 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: "https://h0livier.github.io",
-  base: "/astro-portfolio",
+  
+  // required for test environment on github pages
+  // site: "https://h0livier.github.io",
+  // base: "/astro-portfolio",
+
+  // required for production environment on olivierhayot.be
+  site: "https://www.olivierhayot.be",
+  
   trailingSlash: "ignore",
 });
