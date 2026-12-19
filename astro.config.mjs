@@ -9,6 +9,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: "https://www.olivierhayot.be",
+  site: "https://h0livier.github.io",
+  base: "/h0livier",
   trailingSlash: "ignore",
 });
