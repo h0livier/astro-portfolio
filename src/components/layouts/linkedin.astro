@@ -14,6 +14,8 @@ import LanguageList from "@/components/models/languages/list.vue";
 import ATS from "@/components/cv/ats/index.vue";
 import ThemeSwitcher from "@/components/animations/theme-switcher.vue";
 import MobileMenu from '@components/layouts/mobile-menu.vue';
+import ShareButtons from "@components/seo/share-buttons.astro";
+import Fade from "@components/animations/fade.astro";
 
 import {
   getLangFromUrl,
@@ -90,7 +92,11 @@ const links = [
         </Section>
     </div>
 
-    <footer class="footer footer-center p-6 text-sm text-base-content/60 no-print">
-        <p>{t('madeBy')}{new Date().getFullYear()}</p>
-    </footer>
+    <Fade>
+        <footer class="footer footer-center p-6 text-sm text-base-content/60 no-print">
+            <p>{t('madeBy')}{new Date().getFullYear()}</p>
+        </footer>
+    </Fade>
+
+    <ShareButtons />
 </Layout>

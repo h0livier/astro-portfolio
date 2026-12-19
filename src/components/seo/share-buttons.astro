@@ -1,0 +1,60 @@
+---
+interface Props {
+    title?: string;
+    url?: string;
+}
+
+const { title = "Olivier Hayot – Développeur .NET à Soignies", url = Astro.url.href } = Astro.props;
+
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+
+const links = [
+    { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+    { name: "X", href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+    { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+    { name: "WhatsApp", href: `https://wa.me/?text=${t}%20${u}` },
+    { name: "E-mail", href: `mailto:?subject=${t}&body=${u}` },
+];
+---
+
+<nav class="hidden flex flex-wrap items-center gap-3" aria-label="Partager cette page">
+    <span class="font-semibold">Partager :</span>
+
+    <div class="flex flex-wrap gap-2">
+        {links.map((l) => (
+            <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm rounded-full"
+                aria-label={`Partager sur ${l.name}`}
+            >
+                {l.name}
+            </a>
+        ))}
+
+        <button
+            type="button"
+            id="copy-link"
+            class="btn btn-primary btn-sm rounded-full"
+            data-url={url}
+        >
+            Copier le lien
+        </button>
+    </div>
+</nav>
+
+<script>
+    const btn = document.getElementById("copy-link");
+    btn?.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(btn.dataset.url ?? location.href);
+        const old = btn.textContent;
+        btn.textContent = "Lien copié !";
+        btn.classList.replace("btn-primary", "btn-success");
+        setTimeout(() => {
+            btn.textContent = old;
+            btn.classList.replace("btn-success", "btn-primary");
+        }, 2000);
+    });
+</script>
