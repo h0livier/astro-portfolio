@@ -12,6 +12,7 @@ import HardSkillList from "@/components/models/skills/hard-list.vue";
 import TransverseSkillList from "@/components/models/skills/transverse-list.vue";
 import LanguageList from "@/components/models/languages/list.vue";
 import ATS from "@/components/cv/ats/index.vue";
+import ThemeSwitcher from "@/components/animations/theme-switcher.vue";
 
 import {
   getLangFromUrl,
@@ -28,8 +29,7 @@ const otherLangCode = lang === 'fr' ? 'en' : 'fr';
 const otherLang = otherLangCode.toUpperCase();
 const linkLang = getUrlForLang(otherLangCode);
 ---
-
-<header data-theme="default" class="navbar bg-[#0e0f10] sticky top-0 z-30 border-b border-base-300 print:hidden">
+<header class="navbar bg-base-100 sticky top-0 z-30 border-b border-base-300 print:hidden">
   <div class="max-w-5xl w-full mx-auto px-3 flex items-center gap-2">
     <a href="#top" class="display font-extrabold text-lg flex-1">Olivier Hayot</a>
     <nav class="hidden md:flex gap-1" id="nav">
@@ -40,6 +40,7 @@ const linkLang = getUrlForLang(otherLangCode);
         <a href="#skills" class="btn btn-ghost btn-sm">{t('skills')}</a>
         <a href="#languages" class="btn btn-ghost btn-sm">{t('languagesTitle')}</a>
     </nav>
+    <ThemeSwitcher client:load />
     <a id="lang" class="btn btn-ghost btn-primary btn-sm" href={linkLang} aria-label="Changer de langue">{otherLang}</a>
   </div>
 </header>

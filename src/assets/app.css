@@ -6,7 +6,7 @@ html{
 }
 
 @plugin "daisyui" {
-  themes: all;
+  themes: corporate --default, default;
 }
 
 @page {

@@ -27,7 +27,7 @@ const print = () => {
 <template>
     <div class="card bg-base-100 shadow overflow-hidden">
         <!-- Banner -->
-        <div class="h-40 bg-linear-to-r from-primary/40 to-secondary/40"></div>
+        <div class="h-40 bg-linear-to-br from-secondary/50 via-primary/30 to-accent/40"></div>
         <div class="px-5 pb-5">
             <!-- Avatar overlapping the banner -->
             <div class="-mt-26 mb-3 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">

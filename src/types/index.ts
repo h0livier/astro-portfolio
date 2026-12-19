@@ -1,3 +1,8 @@
+export enum Theme {
+    Light = "light",
+    Default = "default",
+}
+
 export interface ListOption {
     name: string
     value: string
