@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl, useTranslations } from "@i18n/utils";
 import LinkedinView from "@components/layouts/linkedin.astro";
+import ThemeLoader from "@components/animations/theme-switcher.vue";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
@@ -47,6 +48,7 @@ const t = useTranslations(lang);
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Olivier Hayot" />
 		<meta property="og:url" content="https://olivier.hayot.cloud" />
+		<ThemeLoader client:only="client" />
 	</head>
 	<body>
 		<LinkedinView />
