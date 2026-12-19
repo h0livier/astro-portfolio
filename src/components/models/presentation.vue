@@ -38,8 +38,11 @@ const print = () => {
                 />
             </div>
             <div class="my-4">
-                <h1 class="text-2xl md:text-3xl font-extrabold leading-none">{{ fullName }}</h1>
-                <p class="text-lg md:text-xl mt-2 text-primary font-semibold">{{ t('cvHeader.title') }}</p>
+                <h1 class="text-2xl md:text-3xl font-extrabold leading-none">
+                    {{ fullName }}
+                    <br />
+                    <span class="text-lg md:text-xl mt-2 text-primary font-semibold">{{ t('cvHeader.title') }}</span>
+                </h1>
             </div>
             <p class="text-base-content/70 mt-0.5">{{ t('intro') }}</p>
             <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/60">
