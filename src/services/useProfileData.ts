@@ -119,7 +119,7 @@ export const useProfileData = (lang: keyof typeof ui = defaultLang) => {
   const contacts: ListOption[] = [
     { name: t('contacts.phone'), value: '+32 471 64 60 15' },
     { name: t('contacts.mail'), value: 'olivier.hayot.dev@gmail.com' },
-    { name: t('contacts.website'), value: 'https://cv.olivierhayot.be' }
+    { name: t('contacts.website'), value: 'https://www.olivierhayot.be' }
   ]
 
   const contactHeader : ListOption[] = [
